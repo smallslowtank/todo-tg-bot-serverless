@@ -15,7 +15,7 @@ dp = Dispatcher()
 dp.include_router(main_router)
 
 
-async def handler(event, context):
+async def handler(event: dict, _: object) -> dict:
     """
     Точка входа в функцию
     """

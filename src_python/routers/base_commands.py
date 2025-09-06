@@ -6,15 +6,17 @@ from routers.todo_commands import create_list_of_tasks
 
 router = Router(name=__name__)
 
-help_page_text = "Это телеграм-бот для ведения списка задач. \
-        \nЧтобы добавить задачу, \
-        \nнужно написать её текст в чат бота \
-        \nи в ответном сообщении нажать кнопку \
-        \n'Add this message as a new Task' \
-        \nДля удаления задачи из списка, \
-        \nнужно отправить боту команду /del \
-        \nи через пробел указать номер задачи в списке. \
-        \nVersion: Python"
+help_page_text: str = """📝 Help page \
+\nЭто телеграм-бот для ведения списка задач. \
+\nЧтобы добавить задачу, \
+нужно написать её текст (только текст!) в чат бота \
+и в ответном сообщении нажать кнопку \
+\n'Add this message as a new Task' \
+\nДля удаления задачи из списка, \
+нужно отправить боту команду /del \
+и через пробел указать номер задачи в списке. \
+\nVersion: Python"""
+
 
 @router.message(
     or_f(
@@ -27,10 +29,9 @@ async def start_command(message: types.Message):
     """
     Команда "старт"
     """
-    await message.react(reaction=[{"type": "emoji", "emoji": "🔥"}])
-    text = await create_list_of_tasks()
+    await message.react(reaction=[{"type": "emoji", "emoji": "🔥"}])  # type: ignore
     await message.answer(
-        text=f"📝 ToDo Bot\nСписок задач:\n{text}",
+        text=f"📝 ToDo Bot\nСписок задач:\n{await create_list_of_tasks()}",
         reply_markup=get_callback_buttons(
             buttons={
                 "Help page": "help",
@@ -50,10 +51,9 @@ async def help_command(message: types.Message):
     """
     Команда "help"
     """
-    await message.react(reaction=[{"type": "emoji", "emoji": "👀"}])
-    text = help_page_text
+    await message.react(reaction=[{"type": "emoji", "emoji": "👀"}])  # type: ignore
     await message.answer(
-        text=f"📝 Help page\n{text}",
+        text=help_page_text,
         reply_markup=get_callback_buttons(
             buttons={
                 "Tasks 📝": "list_task",
@@ -70,13 +70,12 @@ async def help_callback(callback: types.CallbackQuery):
     """
     Команда "help" (коллбэк)
     """
-    text = help_page_text
-    await callback.message.edit_text(
-        text=f"📝 Help page\n{text}",
+    await callback.message.edit_text(  # type: ignore
+        text=help_page_text,
         reply_markup=get_callback_buttons(
             buttons={
                 "Tasks 📝": "list_task",
             },
             sizes=(1,),
-        ),
+        ),  # type: ignore
     )

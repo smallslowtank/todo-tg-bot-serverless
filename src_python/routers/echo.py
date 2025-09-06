@@ -11,14 +11,12 @@ async def handle_echo(message: types.Message):
     """
     Обработка сообщений из чата (эхо)
     """
-    text = f"Добавить как новую задачу? 👀"
     await message.answer(
-        text=text,
+        text=f"Добавить как новую задачу? 👀",
     )
     await asyncio.sleep(1)
-    text = message.text
     await message.answer(
-        text=text,
+        text=str(message.text),
         reply_markup=get_callback_buttons(
             buttons={
                 "Help page": "help",
