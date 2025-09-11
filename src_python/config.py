@@ -1,5 +1,6 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import logging
 import ydb.iam
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -34,6 +35,14 @@ class Settings(BaseSettings):
                 "credentials": ydb.iam.MetadataUrlCredentials(),
             },
         }
+    
+    # настройка формата логирования для всего приложения в Cloud Functions
+    def configure_logging(self) -> None:
+        root_handler = logging.getLogger().handlers[0]
+        root_handler.setFormatter(logging.Formatter(
+            "[%(asctime)s.%(msecs)03d] %(module)10s:%(lineno)-3d %(levelname)-7s - %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S"
+        ))
 
 
 settings = Settings() # type: ignore

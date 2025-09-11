@@ -6,7 +6,7 @@ from core.entities import CreateTask
 from database.models.task import Task
 from config import settings
 
-logger = logging.getLogger()
+logger = logging.getLogger(__name__)
 
 
 class TaskRepository:
@@ -23,7 +23,7 @@ class TaskRepository:
             result = await self.session.execute(stmt)  # type: ignore
             return result.scalars().first()
         except Exception as e:
-            logger.warning(f"{settings.BOT_LOG_NAME} fail get task by title, {e}")
+            logger.exception("%s fail get task by title, %s", settings.BOT_LOG_NAME, e)
             return None
 
     async def get_all(self) -> list[tuple[int, str]]:
@@ -36,7 +36,7 @@ class TaskRepository:
             result = await self.session.execute(stmt)  # type: ignore
             return result.all()
         except Exception as e:
-            logger.warning(f"{settings.BOT_LOG_NAME} fail get task list, {e}")
+            logger.exception("%s fail get task list, %s", settings.BOT_LOG_NAME, e)
             return []
 
     async def complete(self, task_id: int) -> bool:
@@ -50,7 +50,7 @@ class TaskRepository:
             await self.session.execute(stmt)  # type: ignore
             return True
         except Exception as e:
-            logger.warning(f"{settings.BOT_LOG_NAME} fail completing task, {e}")
+            logger.exception("%s fail completing task, %s", settings.BOT_LOG_NAME, e)
             return False
 
     async def add(self, task: CreateTask) -> bool:
@@ -63,7 +63,7 @@ class TaskRepository:
             await self.session.execute(stmt)  # type: ignore
             return True
         except Exception as e:
-            logger.warning(f"{settings.BOT_LOG_NAME} fail add new task, {e}")
+            logger.exception("%s fail add new task, %s", settings.BOT_LOG_NAME, e)
             return False
 
 
