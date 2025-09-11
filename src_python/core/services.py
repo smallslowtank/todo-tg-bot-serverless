@@ -1,9 +1,12 @@
+import logging
 from datetime import datetime
 
+from config import settings
 from core.entities import CreateTask
-
 from database.repositories.task import task_repository_factory
 from database.uow import unit_of_work
+
+logger = logging.getLogger()
 
 
 class TaskService:
@@ -19,6 +22,7 @@ class TaskService:
             task_repository = self.task_repository_factory(uow.session)
             existing_task = await task_repository.get_by_title(task_title)
             if existing_task:
+                logger.info(f"{settings.BOT_LOG_NAME} task exist")
                 return False
             else:
                 task = CreateTask(
@@ -26,6 +30,7 @@ class TaskService:
                     task_title=task_title,
                 )
                 await task_repository.add(task)
+                logger.info(f"{settings.BOT_LOG_NAME} add new task")
                 return True
 
     async def get_all(self) -> list[str]:
@@ -39,8 +44,10 @@ class TaskService:
                 tasks = []
                 for i in list_of_tasks:
                     tasks.append(i)
+                logger.info(f"{settings.BOT_LOG_NAME} get task list")
                 return tasks
             else:
+                logger.info(f"{settings.BOT_LOG_NAME} task list empty")
                 return ["Список пуст"]
 
     async def complete(self, task_for_compliting: int) -> bool:
@@ -55,8 +62,10 @@ class TaskService:
             task_repository = self.task_repository_factory(uow.session)
             list_of_tasks = await task_repository.get_all()
             if not (0 < task_for_compliting <= len(list_of_tasks)):
+                logger.info(f"{settings.BOT_LOG_NAME} number of task wrong")
                 return False
             task_id = list_of_tasks[task_for_compliting - 1][0]
+            logger.info(f"{settings.BOT_LOG_NAME} attempt to delete task")
             return await task_repository.complete(task_id=task_id)
 
 

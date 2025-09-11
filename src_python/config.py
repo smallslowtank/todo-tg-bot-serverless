@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     DB_ID: str  # идентификатор БД
 
+    BOT_LOG_NAME: str = "__ToDo_Bot__" # имя бота для логов
+
     # yql+ydb_async асинхронный диалект
     @property
     def YDB_CS(self) -> str:

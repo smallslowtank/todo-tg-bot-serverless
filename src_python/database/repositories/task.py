@@ -1,8 +1,12 @@
+import logging
 from sqlalchemy import insert, select, update
 from sqlalchemy.orm import Session
 
 from core.entities import CreateTask
 from database.models.task import Task
+from config import settings
+
+logger = logging.getLogger()
 
 
 class TaskRepository:
@@ -14,11 +18,12 @@ class TaskRepository:
         try:
             stmt = select(Task).filter(
                 Task.task_title == task_title,
-                Task.task_completed.is_(False),
+                Task.task_completed == False,
             )
             result = await self.session.execute(stmt)  # type: ignore
             return result.scalars().first()
-        except:
+        except Exception as e:
+            logger.warning(f"{settings.BOT_LOG_NAME} fail get task by title, {e}")
             return None
 
     async def get_all(self) -> list[tuple[int, str]]:
@@ -30,7 +35,8 @@ class TaskRepository:
             )
             result = await self.session.execute(stmt)  # type: ignore
             return result.all()
-        except:
+        except Exception as e:
+            logger.warning(f"{settings.BOT_LOG_NAME} fail get task list, {e}")
             return []
 
     async def complete(self, task_id: int) -> bool:
@@ -43,7 +49,8 @@ class TaskRepository:
         try:
             await self.session.execute(stmt)  # type: ignore
             return True
-        except:
+        except Exception as e:
+            logger.warning(f"{settings.BOT_LOG_NAME} fail completing task, {e}")
             return False
 
     async def add(self, task: CreateTask) -> bool:
@@ -55,7 +62,8 @@ class TaskRepository:
             )
             await self.session.execute(stmt)  # type: ignore
             return True
-        except:
+        except Exception as e:
+            logger.warning(f"{settings.BOT_LOG_NAME} fail add new task, {e}")
             return False
 
 
