@@ -12,7 +12,7 @@ _Бот: Кто понял жизнь, тот не спешит._
 
 #### О боте
 
-Бот работает через webhook и рассчитан на использование serverless-технологий Yandex Cloud (Cloud Function, API Gateway, Message Queue, Managed Service for YDB). Если потребление ресурсов Yandex Cloud будет укладываться во free tier (https://yandex.cloud/ru/docs/billing/concepts/serverless-free-tier), то бот будет работать бесплатно.
+Бот работает через webhook и рассчитан на использование serverless-технологий Yandex Cloud (Cloud Functions, API Gateway, Message Queue, Managed Service for YDB). Если потребление ресурсов Yandex Cloud будет укладываться во free tier (https://yandex.cloud/ru/docs/billing/concepts/serverless-free-tier), то бот будет работать бесплатно.
 
 Бот общается только в приватном чате и только с тем пользователем, чей идентификатор указан в файле с настройками (```.env```).
 
@@ -24,7 +24,7 @@ _Бот: Кто понял жизнь, тот не спешит._
 
 ##### Python
 
-Бот написан на Python (среда выполнения ```Python/3.12```) с испольлзованием библиотеки aiogram 3. Для взаимодействия с базой данных (YDB) используется асинхронная SQLAlchemy. Фильтрация типа чата и пользователя реализована в файле ```routers/__init__.py``` . Версия функции для загрузки находится в файле ```todo-tg-bot-python.zip```. Журналирование выполнения функции на Python https://yandex.cloud/ru/docs/functions/lang/python/logging
+Бот написан на Python (среда выполнения ```Python/3.12```) с испольлзованием библиотеки aiogram 3. Для взаимодействия с базой данных (YDB) используется асинхронная SQLAlchemy. Фильтрация типа чата и пользователя реализована в файле ```routers/__init__.py``` . Версия функции для загрузки находится в файле ```todo-tg-bot-python.zip```. Журналирование выполнения функции на Python в Cloud Functions https://yandex.cloud/ru/docs/functions/lang/python/logging
 
 ##### TypeScript
 
