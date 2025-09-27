@@ -22,7 +22,7 @@ async def handle_echo(message: types.Message):
             buttons={
                 "Help page": "help",
                 "List Task 📝": "list_task",
-                "Add this message as a new Task": "msg_to_task",
+                "Add this message as a new Task ✅": "msg_to_task",
             },
             sizes=(2,),
         ),
